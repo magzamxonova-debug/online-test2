@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <title>GlobalTest — Bilimingizni sinang</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="GlobalTest bosh sahifa">
+      <span class="brand-mark">G</span>
+      <span>Global<span class="brand-accent">Test</span></span>
+    </a>
+    <span class="header-note">Bilimingiz — kelajagingiz kaliti</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ONLAYN TA’LIM PLATFORMASI</p>
+        <h1>Bilimingizni <span>sinab ko‘ring</span></h1>
+        <p class="hero-text">Sinfingiz va yoshingizga mos fanlarni tanlang, testlarni ishlang va natijangizni kuzating.</p>
+      </div>
+      <div class="hero-icon" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="panel" id="profilePanel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">1-QADAM</p>
+          <h2>O‘quvchi profili</h2>
+        </div>
+        <span class="step-number">01</span>
+      </div>
+
+      <form id="profileForm" class="profile-form">
+        <label>Ismingiz
+          <input id="firstName" type="text" maxlength="40" placeholder="Masalan, Ali" required>
+        </label>
+
+        <label>Familiyangiz
+          <input id="lastName" type="text" maxlength="50" placeholder="Masalan, Valiyev" required>
+        </label>
+
+        <label>Yoshingiz
+          <input id="age" type="number" min="6" max="19" placeholder="Masalan, 12" required>
+        </label>
+
+        <label>Sinfingiz
+          <select id="grade" required>
+            <option value="">Sinfni tanlang</option>
+            <option value="1">1-sinf</option>
+            <option value="2">2-sinf</option>
+            <option value="3">3-sinf</option>
+            <option value="4">4-sinf</option>
+            <option value="5">5-sinf</option>
+            <option value="6">6-sinf</option>
+            <option value="7">7-sinf</option>
+            <option value="8">8-sinf</option>
+            <option value="9">9-sinf</option>
+            <option value="10">10-sinf</option>
+            <option value="11">11-sinf</option>
+          </select>
+        </label>
+
+        <button class="primary-btn form-submit" type="submit">
+          Profilni saqlash <span>→</span>
+        </button>
+      </form>
+
+      <p id="profileMessage" class="message" role="status"></p>
+      <p class="small-note">Yosh va sinf mosligi taxminiy tekshiriladi. Hozircha savollar bazasi 6-sinf uchun tayyorlangan.</p>
+    </section>
+
+    <section class="panel" id="subjectsPanel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">2-QADAM</p>
+          <h2>Fanni tanlang</h2>
+        </div>
+        <span class="step-number">02</span>
+      </div>
+
+      <p class="muted" id="profileSummary">Avval profilingizni saqlang.</p>
+      <div id="subjectsGrid" class="subjects-grid"></div>
+
+      <button id="startButton" class="primary-btn start-btn" type="button" disabled>
+        Testni boshlash <span>→</span>
+      </button>
+
+      <p id="subjectMessage" class="message" role="status"></p>
+    </section>
+
+    <section class="panel quiz-panel" id="quizSection" hidden>
+      <div class="quiz-header">
+        <div>
+          <p class="eyebrow">TEST JARAYONI</p>
+          <h2 id="quizSubject">Fan nomi</h2>
+        </div>
+
+        <div class="timer" aria-live="off">
+          <span>⏱</span>
+          <strong id="timer">20</strong>
+          <small>soniya</small>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div class="question-meta">
+        <span id="questionNumber">1 / 5-savol</span>
+        <span id="scorePreview">Ball: 0</span>
+      </div>
+
+      <h3 id="questionText" class="question-text"></h3>
+      <div id="answers" class="answers"></div>
+
+      <p id="quizMessage" class="message" role="status"></p>
+
+      <div class="quiz-actions">
+        <button id="nextButton" class="primary-btn" type="button" disabled>
+          Keyingi savol <span>→</span>
+        </button>
+
+        <button id="quitButton" class="text-btn" type="button">
+          Testni tugatish
+        </button>
+      </div>
+    </section>
+
+    <section class="panel result-panel" id="resultSection" hidden>
+      <p class="eyebrow">TEST YAKUNLANDI</p>
+      <div class="result-medal">★</div>
+      <h2>Natijangiz</h2>
+
+      <p id="resultStudent" class="muted"></p>
+
+      <div class="result-score">
+        <strong id="resultScore">0/0</strong>
+        <span id="resultPercent">0%</span>
+      </div>
+
+      <p id="resultText" class="result-text"></p>
+      <div id="answerReview" class="answer-review"></div>
+
+      <div class="result-actions">
+        <button id="retryButton" class="primary-btn" type="button">
+          Shu fanni qayta ishlash
+        </button>
+
+        <button id="backButton" class="secondary-btn" type="button">
+          Fanlarni tanlash
+        </button>
+      </div>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NATIJALAR</p>
+          <h2>Testlar tarixi</h2>
+        </div>
+
+        <button id="clearHistoryButton" class="text-btn" type="button">
+          Tarixni tozalash
+        </button>
+      </div>
+
+      <div id="historyList" class="history-list">
+        <p class="muted">Hozircha test natijalari yo‘q.</p>
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      GlobalTest — o‘quv loyihasining dastlabki namunasi.
+      Savollar o‘quv dasturi bilan solishtirib tekshirilishi kerak.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 GlobalTest · Ta’lim uchun yaratilgan
+  </footer>
+
+  <script src="translations.js"></script>
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
